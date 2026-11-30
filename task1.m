@@ -17,10 +17,10 @@
 clear; clc; close all;
 
 %% task 1-1
-G_a = tf(10, [0.1 , 1, 0]);
-G_b = tf(5 , [0.1 , 1, 0]);
-G_c = tf(20, [0.1 , 1, 0]);
-G_d = tf(10, [0.2 , 1, 0]);
+G_a = tf(10, [0.1, 1, 0]);
+G_b = tf(5, [0.1, 1, 0]);
+G_c = tf(20, [0.1, 1, 0]);
+G_d = tf(10, [0.2, 1, 0]);
 G_e = tf(10, [0.05, 1, 0]);
 
 Phi_a = feedback(G_a, 1);
@@ -37,10 +37,10 @@ xlabel("t", "Interpreter", "latex");
 ylabel("$\theta(t)$", "Interpreter", "latex");
 set(legend(), "String", ...
     {"$\Phi_{A}$", "$\Phi_{B}$", "$\Phi_{C}$", ...
-    "$\Phi_{D}$", "$\Phi_{E}$"}, "Interpreter", "latex");
+     "$\Phi_{D}$", "$\Phi_{E}$"}, "Interpreter", "latex");
 
 %% task 1-2
-Result_half   = stepinfo(Phi_b);
+Result_half = stepinfo(Phi_b);
 Result_normal = stepinfo(Phi_a);
 Result_double = stepinfo(Phi_c);
 
