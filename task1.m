@@ -1,16 +1,16 @@
 % This file is part of PrinciplesOfAutomaticControlC-project.
 % Copyright (C) 2026 周诣成（Yicheng Zhou）XINICOM@outlook.com
-% 
+%
 % This program is free software: you can redistribute it and/or modify
 % it under the terms of the GNU General Public License as published by
 % the Free Software Foundation, either version 3 of the License, or
 % (at your option) any later version.
-% 
+%
 % This program is distributed in the hope that it will be useful,
 % but WITHOUT ANY WARRANTY; without even the implied warranty of
 % MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
 % GNU General Public License for more details.
-% 
+%
 % You should have received a copy of the GNU General Public License
 % along with this program. If not, see <https://www.gnu.org/licenses/
 
@@ -32,11 +32,6 @@ Phi_e = feedback(G_e, 1);
 figure();
 step(Phi_a, Phi_b, Phi_c, Phi_d, Phi_e);
 title("");
-% text(0.5, -0.1, '图 1-1 五组阶跃响应叠加图', ...
-%     'Units', 'normalized', ...
-%     'HorizontalAlignment', 'center', ...
-%     'VerticalAlignment', 'top', ...
-%     'FontSize', 12);
 grid on;
 xlabel("t", "Interpreter", "latex");
 ylabel("$\theta(t)$", "Interpreter", "latex");
@@ -65,20 +60,12 @@ hold on;
 sp = stepplot(Phi_b, Phi_a, Phi_c);
 sp.Characteristics.SettlingTime.Visible = true;
 title("");
-% text(0.5, -0.1, '图 1-4-1 调整时间图示', ...
-%     'Units', 'normalized', ...
-%     'HorizontalAlignment', 'center', ...
-%     'VerticalAlignment', 'top', ...
-%     'FontSize', 12);
 grid on;
 xlabel("t", "Interpreter", "latex");
 ylabel("$\theta(t)$", "Interpreter", "latex");
 set(legend(), "String", ...
     {"$\Phi_{1}$", "$\Phi_{2}$", "$\Phi_{3}$"}, ...
     "Interpreter", "latex");
-% plot([Result_half.SettlingTime Result_half.SettlingTime], ...
-%     [0 1], 'r--', 'LineWidth', 0.5, 'DisplayName', ...
-%     ['t_s = ' num2str(Result_half.SettlingTime, '%.3f') 's']);
 
 %% task 1-3
 % Method 1
@@ -97,14 +84,14 @@ fprintf("方法一：\n\tKp = 2\n\t\t稳态误差：%f\n", ess3);
 
 % deviation reason
 % Method 2
-K_1 = dcgain(G_b);
-ess1 = 1 / (1 + K_1);
+K_ess1 = dcgain(G_b);
+ess1 = 1 / (1 + K_ess1);
 
-K_2 = dcgain(G_a);
-ess2 = 1 / (1 + K_2);
+K_ess2 = dcgain(G_a);
+ess2 = 1 / (1 + K_ess2);
 
-K_3 = dcgain(G_c);
-ess3 = 1 / (1 + K_3);
+K_ess3 = dcgain(G_c);
+ess3 = 1 / (1 + K_ess3);
 
 fprintf("方法二：\n\tKp = 0.5\n\t\t稳态误差：%f\n", ess1);
 fprintf("方法二：\n\tKp = 1\n\t\t稳态误差：%f\n", ess2);
