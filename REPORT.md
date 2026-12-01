@@ -162,7 +162,7 @@ $$
 依据上面的特征方程列写劳斯表：
 
 $$
-\begin{array}{c|cc}
+\begin{array}{r|cc}
 s^2 & T    & \quad K_pK \\[8pt]
 s^1 & 1    & \quad 0    \\[8pt]
 s^0 & K_pK & 
@@ -173,3 +173,7 @@ $$
 
 ### 2.2 开环 Bode 图及 Nyquist 图
 
+以下使用 Matlab的 `margin()` 和 `bode()` 绘制 $K_p$ 取不同值时的三张开环传递函数 Bode 图的叠加图（具体见 `task2.m:19:`），值得注意的是尽管 $K_p$ 不同，但是开环增益和幅频特性曲线没有贡献，故而 $\varphi(\omega) - \lg{\omega}$ 图重叠。
+图中标注的 $\gamma_{0.5}$，$\gamma_{1}$ 和 $\gamma_{2}$ 分别对应 $K_p=0.5$，$K_p=1$ 和 $K_p=2$ 时开环传递函数的相位裕度。从图中不难看出 $\varphi(\omega) > -180^\circ$ 恒成立，换言之相位穿越频率为无穷大，那时幅频曲线趋向无穷小，则幅值裕度 $K_g = +\infty$.
+
+![开环 Bode 图叠加图](figures/F2-1.png)

@@ -32,8 +32,8 @@ title("");
 subtitle("");
 xlabel("$\omega$", "Interpreter", "latex");
 ax = findobj(gcf, 'type', 'axes');
-ylabel(ax(1), '$\phi(\omega)$', 'Interpreter', 'latex');
-ylabel(ax(2), '$L(\omega)$', 'Interpreter', 'latex');
+ylabel(ax(1), '$\varphi(\omega)\ (deg)$', 'Interpreter', 'latex');
+ylabel(ax(2), '$20\lg{|L(\omega)|}\ (dB)$', 'Interpreter', 'latex');
 yline(ax(1), -180, '--', 'LineWidth', 0.5, 'Color', [0.5, 0.5, 0.5], 'HandleVisibility', 'off');
 yline(ax(2), 0, '--', 'LineWidth', 0.5, 'Color', [0.5, 0.5, 0.5], 'HandleVisibility', 'off');
 % half GH anno
