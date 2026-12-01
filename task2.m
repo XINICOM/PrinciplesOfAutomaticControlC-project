@@ -16,11 +16,11 @@
 
 clear; clc; close all;
 
-%% task 2-2
 GH_half = tf(5, [0.1, 1, 0]);
 GH_normal = tf(10, [0.1, 1, 0]);
 GH_double = tf(20, [0.1, 1, 0]);
 
+%% task 2-2 Bode
 % half GH data
 [~, gamma_05, ~, wc_05] = margin(GH_half);
 [~, p_05] = bode(GH_half, wc_05);
@@ -73,3 +73,23 @@ set(legend(), "String", ...
     "Interpreter", "latex");
 % figure done
 hold off;
+
+%% task 2-2 Nyquist
+% set figure
+figure();
+set(gcf, 'Position', [0, 0, 800, 800]);
+% draw
+h = nyquistplot(GH_half, GH_normal, GH_double);
+set(legend(), "String", ...
+    {"$K_p = 0.5$", "$K_p = 1$", "$K_p = 2$"}, ...
+    "Interpreter", "latex");
+h.Characteristics.AllStabilityMargins.Visible = 'on';
+title('');
+xlabel('$Re$', 'Interpreter', 'latex');
+ylabel('$Im$', 'Interpreter', 'latex');
+% zoom
+xlim([-2, 1]);
+ylim([-2, 1]);
+% cir
+hold on;
+drawcircle("Center", [0, 0], "Radius", 1, "Color", [0.5, 0.5, 0.5], "LineWidth", 0.5, "FaceAlpha", 0, "InteractionsAllowed", "none");
