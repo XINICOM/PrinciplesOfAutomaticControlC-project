@@ -16,4 +16,68 @@
 
 clear; clc; close all;
 
-%% task 3-1
+%% task 3-2
+L_o = tf(10, [0.1, 1, 0]);
+PHI_o = feedback(L_o, 1);
+figure();
+step(PHI_o);
+result = stepinfo(PHI_o);
+fprintf("调整时间：%.3f\n超调量：%.3f%%\n\n", ...
+    result.SettlingTime, ...
+    result.Overshoot);
+figure();
+margin(L_o);
+
+% try new dominant pole
+% Kc = 2;
+% Tz = 0.1;
+% Tp = 0.025;
+% f = [0, 0, 10 * Kc * Tz, 10 * Kc] + conv([Tp, 1], [0.1, 1, 0]);
+% r = roots(f);
+% disp(r);
+
+% figure;
+% set(gcf, 'Position', [200, 200, 600, 600]);
+% plot(real(r), imag(r), 'rx', 'MarkerSize', 10, 'LineWidth', 2);
+% xline(0, '--', "Color", [0.5, 0.5, 0.5], "LineWidth", 0.5);
+% yline(0, '--', "Color", [0.5, 0.5, 0.5], "LineWidth", 0.5);
+% axis equal;
+
+Tz = 0;
+Tp = 0;
+Kc_array = linspace(0.1, 1, 15);
+figure;
+set(gcf, 'Position', [200, 200, 600, 600]);
+hold on;
+grid on;
+colors = parula(length(Kc_array));
+
+for i = 1:length(Kc_array)
+    Kc = Kc_array(i);
+    f = [0, 0, 10 * Kc * Tz, 10 * Kc] + conv([Tp, 1], [0.1, 1, 0]);
+    r = roots(f);
+    plot(real(r), imag(r), '.', 'Color', colors(i, :), 'MarkerSize', 8, 'LineWidth', 1.5);
+end
+
+xline(0, '--', "Color", [0.5, 0.5, 0.5], "LineWidth", 1);
+yline(0, '--', "Color", [0.5, 0.5, 0.5], "LineWidth", 1);
+axis equal;
+colormap(parula);
+hold off;
+
+%
+figure();
+
+for a = 1:length(Kc_array)
+    Kc = Kc_array(a);
+    L = tf([10 * Kc * Tz, 10 * Kc], conv([0.1, 1, 0], [Tp, 1]));
+    P = feedback(L, 1);
+    [y, t] = step(P);
+    plot(t, y, 'Color', colors(a, :), 'LineWidth', 0.5);
+    hold on;
+end
+
+yline(1, '--', "Color", [0.5, 0.5, 0.5], "LineWidth", 0.5);
+yline(1.1, 'r--', "LineWidth", 0.5);
+
+hold off;
