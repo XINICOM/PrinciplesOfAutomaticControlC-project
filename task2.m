@@ -93,3 +93,19 @@ ylim([-2, 1]);
 % cir
 hold on;
 drawcircle("Center", [0, 0], "Radius", 1, "Color", [0.5, 0.5, 0.5], "LineWidth", 0.5, "FaceAlpha", 0, "InteractionsAllowed", "none");
+
+%% task 2-4
+figure();
+set(gcf, 'Position', [100, 100, 900, 900]);
+np = nyquistplot(GH_normal);
+np.ShowNegativeFrequencies = "off";
+title('');
+xlabel('$Re$', 'Interpreter', 'latex');
+ylabel('$Im$', 'Interpreter', 'latex');
+xlim([-10, 55]);
+ylim([-55, 10]);
+hold on;
+theta = linspace(-91.15, 0, 200) * pi / 180;
+arc_x = 50 * cos(theta);
+arc_y = 50 * sin(theta);
+plot(arc_x, arc_y, '--', 'LineWidth', 0.5, 'Color', [0.5, 0.5, 0.5]);
