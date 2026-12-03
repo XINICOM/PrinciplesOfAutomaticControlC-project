@@ -16,7 +16,7 @@
 
 clear; clc; close all;
 
-%% task 3-2
+%% task 3-2 TDD
 L_o = tf(10, [0.1, 1, 0]);
 PHI_o = feedback(L_o, 1);
 figure();

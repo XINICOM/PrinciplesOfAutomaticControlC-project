@@ -278,8 +278,40 @@ $$
 由于超前校正可以引入新零点，在数学角度，让新零点为原有极点，以完全消除原有极点的影响。所以可得到 $T_z=0.1$，如此只要再确定 $K_c$ 和 $T_p$：
 
 $$
-L'(s)=\frac{10K_c}{s(T_p s+1)}
+\begin{alignat*}{1}
+L'(s)    &=\frac{10K_c}{s(T_p s+1)} \\[8pt]
+\Phi'(s) &=\frac{10K_c}{T_p s^2+s+10 K_c}
+\end{alignat*}
 $$
+
+由新的传递函数可以求解：
+
+$$
+\begin{alignat*}{1}
+\xi'&=\frac{1}{2\sqrt{10K_c T_p}}                    \\[8pt]
+\omega_n'&=\sqrt{\frac{10K_c}{T_p}}                  \\[8pt]
+\sigma'&=\frac{1}{2T_p}                              \\[8pt]
+t_s'&\approx 8T_p \leq 0.5                           \\[8pt]
+M_p'&= e^{-\frac{\pi}{\sqrt{40K_c T_p-1}}} \leq 10\%
+\end{alignat*}
+$$
+
+综上，可以求得不考虑相位裕度时的超前校正参数取值范围：
+
+$$
+\begin{alignat*}{1}
+K_c T_p &\leq \frac{(\frac{\pi}{\ln{0.1}})^2+1}{40} \\[8pt]
+T_p &\leq \frac{1}{16}
+\end{alignat*}
+$$
+
+考虑到 2.3 章节提及的最佳阻尼比，在上述要求中添加关于最佳阻尼比的增补方程：
+
+$$
+K_c T_p=\frac{1}{20}
+$$
+
+
 
 
 
