@@ -17,3 +17,78 @@
 clear; clc; close all;
 
 %% task 3-2
+Tp_s = linspace(0, 1/16, 10);
+colors = parula(length(Tp_s));
+
+figure();
+
+for current = 1:length(Tp_s)
+
+    if Tp_s(current) <= eps
+        continue;
+    end
+
+    Kc = 1/20 / Tp_s(current);
+    fprintf("Tp = %f\nKc = %f\n\tWn = %f\n\n", ...
+        Tp_s(current), Kc, sqrt(10 * Kc / Tp_s(current)));
+
+    L = tf(10 * Kc, [Tp_s(current), 1, 0]);
+    Phi = feedback(L, 1);
+
+    [y, t] = step(Phi);
+    plot(t, y, 'Color', colors(current, :), 'LineWidth', 0.5);
+    hold on;
+end
+
+yline(1, '--', 'Color', [0.5, 0.5, 0.5], 'LineWidth', 0.5);
+yline(1.1, 'r--', 'LineWidth', 0.5);
+
+xlabel("$t\ (second)$", "Interpreter", "latex");
+ylabel("$\theta '(t)$", "Interpreter", "latex");
+
+colormap(parula);
+clim([min(Tp_s), max(Tp_s)]);
+cb = colorbar;
+cb.Label.String = '$T_p$';
+cb.Label.Interpreter = "latex";
+ticks = linspace(min(Tp_s), max(Tp_s), 5);
+cb.Ticks = ticks;
+cb.TickLabels = compose('%.3f', ticks);
+
+% Bode
+figure();
+
+for i = 1:length(Tp_s)
+
+    if Tp_s(i) <= eps
+        continue;
+    end
+
+    Kc = 1/20 / Tp_s(i);
+    L = tf(10 * Kc, [Tp_s(i), 1, 0]);
+    margin(L);
+
+    % set color
+    lines = findobj(gca, 'Type', 'Line', 'LineStyle', '-');
+
+    for k = 1:numel(lines)
+        line = lines(k);
+
+        if ~any(all(abs(colors - line.Color) < eps, 2)), ...
+                set(line, 'Color', colors(i, :));
+        end
+
+    end
+
+    hold on;
+end
+
+ax = findobj(gcf, 'type', 'axes');
+yline(ax(1), -135, 'r--', 'LineWidth', 0.5, 'HandleVisibility', 'off');
+
+title('');
+subtitle('');
+xlabel("$\omega$", "Interpreter", "latex");
+ylabel(ax(1), "$\varphi '(\omega)\ (deg)$", 'Interpreter', 'latex');
+ylabel(ax(2), "$20\lg{|L'(\omega)|}\ (dB)$", 'Interpreter', 'latex');
+ylim(ax(1), [-190, -80]);
