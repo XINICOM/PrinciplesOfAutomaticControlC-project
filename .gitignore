@@ -1,2 +1,6 @@
 # autosave file
 *.asv
+
+# private
+/private
+private*
