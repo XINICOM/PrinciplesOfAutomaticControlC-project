@@ -44,8 +44,8 @@ yline(ax(1), -135, 'r--', 'LineWidth', 0.5, 'HandleVisibility', 'off');
 title('');
 subtitle('');
 xlabel("$\omega$", "Interpreter", "latex");
-ylabel(ax(1), "$\varphi '(\omega)\ (deg)$", 'Interpreter', 'latex');
-ylabel(ax(2), "$20\lg{|L'(\omega)|}\ (dB)$", 'Interpreter', 'latex');
+ylabel(ax(1), "$\varphi (\omega)\ (deg)$", 'Interpreter', 'latex');
+ylabel(ax(2), "$20\lg{|L(\omega)|}\ (dB)$", 'Interpreter', 'latex');
 ylim(ax(1), [-190, -80]);
 set(legend(), "String", ...
     {"$\Phi_{origin}$", "$\Phi_{new}$"}, "Interpreter", "latex");
